@@ -1,0 +1,46 @@
+name: Hornet Pulse load test
+description: Run a Hornet Pulse test, wait for it, and fail the job when the run failed or a threshold did not hold.
+branding:
+  icon: activity
+  color: orange
+inputs:
+  url:
+    description: Your Hornet Pulse address, e.g. https://pulse.example.com
+    required: true
+  token:
+    description: An API token, kept as a repository secret.
+    required: true
+  org:
+    description: The organisation's id.
+    required: true
+  test:
+    description: The test's id.
+    required: true
+  timeout-minutes:
+    description: Give up waiting after this long (the run keeps going).
+    required: false
+    default: "60"
+  fail-on-threshold:
+    description: Fail the job when a threshold did not hold.
+    required: false
+    default: "true"
+outputs:
+  run-id:
+    description: The run's id.
+    value: ${{ steps.run.outputs.run-id }}
+  report-url:
+    description: The run's report.
+    value: ${{ steps.run.outputs.report-url }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        HP_URL: ${{ inputs.url }}
+        HP_TOKEN: ${{ inputs.token }}
+        HP_ORG: ${{ inputs.org }}
+        HP_TEST: ${{ inputs.test }}
+        HP_TIMEOUT_MINUTES: ${{ inputs.timeout-minutes }}
+        HP_FAIL_ON_THRESHOLD: ${{ inputs.fail-on-threshold }}
+      run: "$GITHUB_ACTION_PATH/run.sh"
