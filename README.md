@@ -8,7 +8,7 @@ failed or one of its thresholds did not hold.
 2. Add a step after the deploy:
 
 ```yaml
-- uses: hymns/hornet-pulse-action@v1
+- uses: hornet-app/hornet-pulse-action@v1
   with:
     url: https://pulse.example.com
     token: ${{ secrets.HORNET_PULSE_TOKEN }}
